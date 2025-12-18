@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html class="js sizes websockets customelements history postmessage webworkers picture pointerevents webanimations webgl srcset flexbox cssanimations csscolumns csscolumns-width csscolumns-span csscolumns-fill csscolumns-gap csscolumns-rule csscolumns-rulecolor csscolumns-rulestyle csscolumns-rulewidth no-csscolumns-breakbefore no-csscolumns-breakafter no-csscolumns-breakinside" lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Core Values</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+
+    <!-- favicon
+		============================================ -->
+    <link rel="shortcut icon" type="image/x-icon" href="https://careerclassesindore.com/img/favicon.png">
+
+    <!-- Bootstrap CSS
+		============================================ -->
+    <link rel="stylesheet" href="Core%20Values_files/bootstrap.min.css">
+
+    <!-- Fontawsome CSS
+		============================================ -->
+    <link rel="stylesheet" href="Core%20Values_files/font-awesome.min.css">
+
+    <!-- Metarial Iconic Font CSS
+		============================================ -->
+    <link rel="stylesheet" href="Core%20Values_files/material-design-iconic-font.min.css">
+
+    <!-- Plugin CSS
+		============================================ -->
+    <link rel="stylesheet" href="Core%20Values_files/plugin.css">
+
+    <!-- Style CSS
+		============================================ -->
+    <link rel="stylesheet" href="Core%20Values_files/style.css">
+
+    <!-- Responsive CSS
+		============================================ -->
+    <link rel="stylesheet" href="Core%20Values_files/responsive.css">
+ <script type="text/javascript" async="" charset="utf-8" src="Core%20Values_files/recaptcha__en.js" crossorigin="anonymous" integrity="sha384-1hXncclAK9oddvNk7nwUp8lOZ2IQZ8EORLvz9K99Lac8WLGSbW6clTN1YX0NyXHn"></script><script src="Core%20Values_files/api.js" async="" defer="defer"></script>
+
+    <!-- start career Validdation script -->
+    <script src="Core%20Values_files/jquery.min.js"></script>
+    <script src="Core%20Values_files/popper.min_002.js"></script>
+    <script src="Core%20Values_files/bootstrap.min_002.js"></script>
+
+    
+    <!-- footer contact validation -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("footer-form");
+            const inputs = form.querySelectorAll(".textInput");
+
+            inputs.forEach(input => {
+                input.addEventListener("blur", validateField);
+                input.addEventListener("input", validateField);
+            });
+
+            form.addEventListener("submit", function (event) {
+                let valid = true;
+                inputs.forEach(input => {
+                    if (!validateField({ target: input })) {
+                        valid = false;
+                    }
+                });
+                if (!valid) {
+                    event.preventDefault();
+                }
+            });
+
+            function validateField(event) {
+                const field = event.target;
+                const errorLabel = document.getElementById(`${field.name}-error`);
+
+                field.classList.add("touched");
+                field.classList.add("dirty");
+
+                if (!field.validity.valid) {
+                    field.classList.add("invalid");
+                    errorLabel.textContent = getErrorMessage(field);
+                    errorLabel.style.display = "block";
+                    return false;
+                } else {
+                    field.classList.remove("invalid");
+                    errorLabel.style.display = "none";
+                    return true;
+                }
+            }
+
+            function getErrorMessage(field) {
+                if (field.validity.valueMissing) {
+                    return "This field is required.";
+                }
+                if (field.validity.tooShort) {
+                    return `Please lengthen this text to ${field.minLength} characters or more.`;
+                }
+                if (field.validity.typeMismatch) {
+                    return `Please enter a valid ${field.type}.`;
+                }
+                return "Invalid input.";
+            }
+
+        });
+
+    </script>
+
+
+<script>
+
+    var isCaptacha = false;
+    function onCaptchaResolved(response) {
+        console.log("reCAPTCHA response:", response);
+        if (response != null && response != undefined && response != "") {
+            console.log("reponse is valid !!");
+
+            isCaptacha = true;
+        }
+    }
+
+    function onCaptchaError() {
+        console.error("reCAPTCHA error occurred.");
+    }
+    function onCaptchaExpired() {
+        console.warn("reCAPTCHA expired.");
+
+        alert("CAPTCHA has expired, please complete it again.");
+        isCaptacha = false; // Reset the CAPTCHA status
+        grecaptcha.reset();
+        console.log("reCAPTCHA response:", isCaptacha);
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        const requiredInputs = document.querySelectorAll('input[required], select[required]');
+        requiredInputs.forEach(input => {
+            input.addEventListener('blur', function () {
+                if (input.value.trim() === '') {
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+
+            input.addEventListener('input', function () {
+                if (input.value.trim() !== '') {
+                    input.classList.remove('is-invalid');
+                }
+            });
+        });
+
+        const form = document.getElementById('modal-form');
+        form.addEventListener('submit', function (event) {
+            let isValid = true;
+            requiredInputs.forEach(input => {
+                if (input.value.trim() === '') {
+                    input.classList.add('is-invalid');
+                    isValid = false;
+                }
+            });
+            console.log("captcha response submit ", isCaptacha);
+                // Validate reCAPTCHA
+                if (!isCaptacha) {
+                    alert("Please Compelete the CAPTCHA !!")
+                    isValid = false;
+                }
+
+            const emailInput = document.getElementById('email');
+            if (!validateEmail(emailInput.value)) {
+                emailInput.classList.add('is-invalid');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                event.preventDefault();
+            } else {
+                disableButton(form.querySelector('button[type=submit]'));
+            }
+        });
+
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('keydown', function (event) {
+            // Allow control keys like Backspace, Delete, Arrow keys, etc.
+            if (!isControlKey(event)) {
+                // Prevent input if it's not a number or if the length exceeds 10 digits
+                if (!isNumeric(event.key) || phoneInput.value.length >= 10) {
+                    event.preventDefault();
+                }
+            }
+        });
+
+        function isNumeric(char) {
+            return /^\d+$/.test(char);
+        }
+
+        function isControlKey(event) {
+            return event.key === 'Backspace' || event.key === 'Delete' || event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'Tab';
+        }
+
+        function validateEmail(email) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        function disableButton(button) {
+            button.disabled = true;
+            // Optional: Change the button text to indicate it's been clicked
+            console.log("Change the button text to indicate it's been clicked");
+            button.innerHTML = "<span>Sending...</span>";
+        }
+    });
+</script>
+
+</head>
+
+<body>
+
+
+    <!--Loading Area Start-->
+    <div class="loading" style="display: none;">
+        <div class="text-center middle">
+            <div class="lds-ellipsis">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </div>
+    <!--Loading Area End-->
+    <!--Main Wrapper Start-->
+    <div class="as-mainwrapper">
+        <!--Bg White Start-->
+        <div class="bg-white">
+            <!--Header Area Start-->
+            <header>
+
+                <div class="header-logo-menu sticker">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-3 col-12">
+                                <div class="logo">
+                                    <a href="https://careerclassesindore.com/index.html"><img src="Core%20Values_files/CC_Logo_Blue.png" alt="EDUCAT"></a>
+                                </div>
+                            </div>
+                            <div class="col-lg-9 col-12">
+                                <div class="mainmenu-area pull-right">
+                                    <div class="mainmenu d-none d-lg-block">
+                                        <nav>
+                                            <ul id="nav">
+                                                <li class="current"><a href="https://careerclassesindore.com/index.html">Home</a>
+
+                                                </li>
+                                                <li style="cursor: pointer;"><a>About Us</a>
+                                                    <ul class="sub-menu">
+                                                        <li><a href="https://careerclassesindore.com/about.html">About Academy</a></li>
+                                                        <li><a href="https://careerclassesindore.com/Vision-mission.html">Vision &amp; Mission</a></li>
+                                                        <li><a href="https://careerclassesindore.com/core-values.html">Core Values</a></li>
+                                                        <li><a href="https://careerclassesindore.com/directors.html">Director's message</a></li>
+
+
+                                                    </ul>
+                                                </li>
+                                                <li style="cursor: pointer;"><a>Courses</a>
+                                                    <ul class="sub-menu">
+                                                        <li><a href="https://careerclassesindore.com/CA.html">CA</a></li>
+                                                        <li><a href="https://careerclassesindore.com/cs.html">CS</a></li>
+                                                        <li><a href="https://careerclassesindore.com/clat.html">CLAT</a></li>
+                                                        <li><a href="https://careerclassesindore.com/IPMAT.html">IPMAT</a></li>
+                                                        <li><a href="https://careerclassesindore.com/cuet.html">CUET</a></li>
+                                                        <li><a href="https://careerclassesindore.com/XI.html">XI Commerce</a></li>
+                                                        <li><a href="https://careerclassesindore.com/XII.html">XII Commerce</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="https://careerclassesindore.com/results.html">Results</a></li>
+                                                <li><a href="https://careerclassesindore.com/career.html">Career</a></li>
+                                                <li><a href="https://careerclassesindore.com/gallery.html">Gallery</a>
+
+                                                </li>
+
+
+
+                                                
+
+                                                 <li><a href="https://careerclassesindore.com/contact.html">Contact</a></li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mobile Menu Area start -->
+                <div class="mobile-menu-area">
+                    <div class="container clearfix">
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                <div class="mobile-menu">
+                                    <nav id="dropdown" style="display: block;">
+                                        <ul>
+                                            <li class="current"><a href="https://careerclassesindore.com/index.html">Home</a>
+
+                                            </li>
+                                            <li style="cursor: pointer;"><a>About Us</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="https://careerclassesindore.com/about.html">About Academy</a></li>
+                                                    <li><a href="https://careerclassesindore.com/Vision-mission.html">Vision &amp; Mission</a></li>
+                                                    <li><a href="https://careerclassesindore.com/core-values.html">Core Values</a></li>
+                                                    <li><a href="https://careerclassesindore.com/directors.html">Director's message</a></li>
+
+
+                                                </ul>
+                                            </li>
+                                            <li style="cursor: pointer;"><a>Courses</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="https://careerclassesindore.com/CA.html">CA</a></li>
+                                                    <li><a href="https://careerclassesindore.com/cs.html">CS</a></li>
+                                                    <li><a href="https://careerclassesindore.com/clat.html">CLAT</a></li>
+                                                    <li><a href="https://careerclassesindore.com/IPMAT.html">IPMAT</a></li>
+                                                    <li><a href="https://careerclassesindore.com/cuet.html">CUET</a></li>
+                                                    <li><a href="https://careerclassesindore.com/XI.html">XI Commerce</a></li>
+                                                    <li><a href="https://careerclassesindore.com/XII.html">XII Commerce</a></li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="https://careerclassesindore.com/results.html">Results</a></li>
+                                            <li><a href="https://careerclassesindore.com/career.html">Career</a></li>
+                                            <li><a href="https://careerclassesindore.com/gallery.html">Gallery</a>
+
+                                            </li>
+
+
+
+                                            
+
+                                             <li><a href="https://careerclassesindore.com/contact.html">Contact</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mobile Menu Area end -->
+            </header>
+            <!--End of Header Area-->
+            <!--Breadcrumb Banner Area Start-->
+            <div class="breadcrumb-banner-area-core" style="background-image: url(img/core-values/core-4.jpg); background-position-y: -203px;">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="breadcrumb-text">
+                                <h1 class="text-center">CORE VALUES</h1>
+                                <div class="breadcrumb-bar">
+                                    <ul class="breadcrumb text-center">
+                                        <li><a href="https://careerclassesindore.com/index.html">Home</a></li>
+                                        <li>CORE VALUES</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End of Breadcrumb Banner Area-->
+            <!--About Area Start-->
+            <div class="about-area ">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <div class="about-container">
+                                <h3 style="padding-top: 0px;">Core <span class="orange-color">Values</span> <span class="orange-color"> </span>
+                                </h3>
+                                <p>When considering core values for a career, it's important to reflect on what matters
+                                    most to you professionally.
+                                    Here are some common core values that individuals often prioritize, Integrity:
+                                    Upholding honesty, transparency,
+                                    and ethical conduct in all professional endeavour</p>
+                                <ul>
+
+
+                                    <li><strong>Excellence:</strong> Striving for high-quality work and continuous
+                                        improvement in skills and performance.
+                                    </li>
+                                    <li><strong>Collaboration:</strong> Valuing teamwork, communication, and cooperation
+                                        to
+                                        achieve common goals.
+                                    </li>
+                                    <li><strong>Accountability:</strong> Taking ownership of responsibilities and
+                                        outcomes, both
+                                        individually and
+                                        collectively.
+                                    </li>
+                                    <li> <strong>Adaptability:</strong> Being open to change, learning new skills, and
+                                        embracing
+                                        challenges with
+                                        resilience.
+                                    </li>
+                                    <li><strong>Innovation:</strong> Fostering creativity, thinking outside the box, and
+                                        seeking new
+                                        solutions to
+                                        problems.
+                                    </li>
+
+
+
+
+
+
+
+
+                                </ul>
+
+
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5">
+                            <!--About Image Area Start-->
+                            <div class="about-image-area img-full" style="padding-top: 12px;">
+                                <img src="Core%20Values_files/core-para.jpg" alt="">
+                            </div>
+                            <!--About Image Area End-->
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="about-container-1">
+
+                                <ul>
+
+                                    <li><strong>Respect:</strong> Showing consideration and appreciation for diverse
+                                        perspectives,
+                                        cultures, and
+                                        backgrounds.
+                                    </li>
+
+
+                                    <li><strong>Empathy:</strong> Understanding and empathizing with the needs,
+                                        feelings, and
+                                        experiences of
+                                        others.
+                                    </li>
+                                    <li>
+                                        <strong>Professionalism:</strong> Demonstrating professionalism through
+                                        reliability,
+                                        punctuality, and a positive attitude.
+                                    </li>
+
+
+
+
+
+
+
+                                </ul>
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!--End of About Area-->
+            <div class="testimonial-area">
+                <div class="container">
+                    <div class="row  ">
+                        <div class="testimonial-slider owl-carousel owl-loaded owl-drag">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+
+
+                        <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(-10368px, 0px, 0px); transition: 1s; width: 17280px;"><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Nistha_Agrawal.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> I am glad that I choosed career classes in 2014 for my
+                                            journey of being a Company Secretary. Today here I am 10 years down the
+                                            line, successful in the career for 8 years now.
+                                        </p>
+                                        <p class="testimonial-author">Nistha Agrawal</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Samarth_Goyal.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> IIM Indore and also qualified for IIM Rohtak with very
+                                            good marks. Although, I couldn't get admission due to gender bias in IIM
+                                            Indore but got admission in Nirma University Ahmedabad on basis of IIM
+                                            Indore's marks. Thanks to my CC mentors.
+                                        </p>
+                                        <p class="testimonial-author">Samarth Goyal</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Shivam_Pandey.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> I had done cs foundation and executive from institute
+                                            and
+                                            got cleared in single attempt now I am working in listed entity as
+                                            compliance officer.</p>
+                                        <p class="testimonial-author">Shivam Pandey</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Yashwardhan%20Pancholi.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> Joining Career Classes would be a "no regret" decision
+                                            for students who are really serious about their future, the reason for this
+                                            is that faculties are genuinely serious about all the students. Those who
+                                            want to be a real professional in their lives, Career Classes is highly
+                                            recommended !!</p>
+                                        <p class="testimonial-author">Yashvardhan Pancholi</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item" style="width: 1152px;"><div class="col-12">
+                                <!--Single Testimonial Area Start-->
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Asmi%20Agrawal%201.1.jpg" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> Thanks to career coaching classes, I cracked CS with
+                                            flying colors! Their tailored approach and expert mentors made complex
+                                            concepts easy to grasp, setting me up for success.</p>
+                                        <p class="testimonial-author">Asmi Agrawal</p>
+                                    </div>
+                                </div>
+                                <!--Single Testimonial Area End-->
+                            </div></div><div class="owl-item" style="width: 1152px;"><div class="col-12">
+                                <!--Single Testimonial Area Start-->
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Avani%20Porwal%201.1.jpg" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc">Career coaching classes provided an invaluable roadmap
+                                            for my CA journey, offering personalized guidance and resources. They're a
+                                            game-changer for anyone aiming to excel in competitive exams..</p>
+                                        <p class="testimonial-author">Avani Porwal</p>
+                                    </div>
+                                </div>
+                                <!--Single Testimonial Area End-->
+                            </div></div><div class="owl-item" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Kartik%20Naneriya1.1.jpg" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> From CLAT to IPMAT, these coaching classes are a
+                                            one-stop destination for aspiring students. Their comprehensive curriculum
+                                            and supportive environment empowered me to ace XI and XII exams
+                                            effortlessly.</p>
+                                        <p class="testimonial-author">Kartik Naneriya</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Nistha_Agrawal.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> I am glad that I choosed career classes in 2014 for my
+                                            journey of being a Company Secretary. Today here I am 10 years down the
+                                            line, successful in the career for 8 years now.
+                                        </p>
+                                        <p class="testimonial-author">Nistha Agrawal</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Samarth_Goyal.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> IIM Indore and also qualified for IIM Rohtak with very
+                                            good marks. Although, I couldn't get admission due to gender bias in IIM
+                                            Indore but got admission in Nirma University Ahmedabad on basis of IIM
+                                            Indore's marks. Thanks to my CC mentors.
+                                        </p>
+                                        <p class="testimonial-author">Samarth Goyal</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item active" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Shivam_Pandey.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> I had done cs foundation and executive from institute
+                                            and
+                                            got cleared in single attempt now I am working in listed entity as
+                                            compliance officer.</p>
+                                        <p class="testimonial-author">Shivam Pandey</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Yashwardhan%20Pancholi.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> Joining Career Classes would be a "no regret" decision
+                                            for students who are really serious about their future, the reason for this
+                                            is that faculties are genuinely serious about all the students. Those who
+                                            want to be a real professional in their lives, Career Classes is highly
+                                            recommended !!</p>
+                                        <p class="testimonial-author">Yashvardhan Pancholi</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+                                <!--Single Testimonial Area Start-->
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Asmi%20Agrawal%201.1.jpg" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> Thanks to career coaching classes, I cracked CS with
+                                            flying colors! Their tailored approach and expert mentors made complex
+                                            concepts easy to grasp, setting me up for success.</p>
+                                        <p class="testimonial-author">Asmi Agrawal</p>
+                                    </div>
+                                </div>
+                                <!--Single Testimonial Area End-->
+                            </div></div><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+                                <!--Single Testimonial Area Start-->
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Avani%20Porwal%201.1.jpg" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc">Career coaching classes provided an invaluable roadmap
+                                            for my CA journey, offering personalized guidance and resources. They're a
+                                            game-changer for anyone aiming to excel in competitive exams..</p>
+                                        <p class="testimonial-author">Avani Porwal</p>
+                                    </div>
+                                </div>
+                                <!--Single Testimonial Area End-->
+                            </div></div><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Kartik%20Naneriya1.1.jpg" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> From CLAT to IPMAT, these coaching classes are a
+                                            one-stop destination for aspiring students. Their comprehensive curriculum
+                                            and supportive environment empowered me to ace XI and XII exams
+                                            effortlessly.</p>
+                                        <p class="testimonial-author">Kartik Naneriya</p>
+                                    </div>
+                                </div>
+
+                            </div></div><div class="owl-item cloned" style="width: 1152px;"><div class="col-12">
+
+                                <div class="single-testimonial-area">
+                                    <div class="testimonial-image">
+                                        <img src="Core%20Values_files/Nistha_Agrawal.png" alt="">
+                                    </div>
+                                    <div class="testimonial-content">
+                                        <p class="author-desc"> I am glad that I choosed career classes in 2014 for my
+                                            journey of being a Company Secretary. Today here I am 10 years down the
+                                            line, successful in the career for 8 years now.
+                                        </p>
+                                        <p class="testimonial-author">Nistha Agrawal</p>
+                                    </div>
+                                </div>
+
+                            </div></div></div></div><div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev"><span class="fs1" data-icon="4"></span></button><button type="button" role="presentation" class="owl-next"><span class="fs1" data-icon="5"></span></button></div><div class="owl-dots"><button role="button" class="owl-dot"><span></span></button><button role="button" class="owl-dot"><span></span></button><button role="button" class="owl-dot"><span></span></button><button role="button" class="owl-dot"><span></span></button><button role="button" class="owl-dot"><span></span></button><button role="button" class="owl-dot active"><span></span></button><button role="button" class="owl-dot"><span></span></button></div></div>
+                    </div>
+                </div>
+            </div>
+            <!--Testimonial Area End-->
+
+
+
+
+            <!-- callback area -->
+            <section style="background-color: #f8fbff;">
+                <div class="containerFull">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="leftContactHome">
+                                <h4 class="sub_heading fontWeight700">Request a Call Back</h4>
+                                <ul class="mt-2">
+                                    <li><a href="tel:+91  9926181234, 9425315779"><i class="fa fa-phone"></i> +91
+                                            9926181234, 9425315779 </a>
+                                    </li>
+                                    <li><a href="mailto: info@careerclassesindore.com"><i class="fa fa-envelope"></i>
+                                             info@careerclassesindore.com</a></li>
+                                </ul>
+                                <div class="imageContact  " style="margin-top: 88px;">
+                                    <picture>
+                                        <img src="Core%20Values_files/contact-2.png" alt="">
+
+                                    </picture>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="rightContactHome">
+                                <h4 class="sub_heading fontWeight700">Join Us Today</h4>
+                                <p class="mt-3">Empowering Minds, Inspiring Futures</p>
+                                <div>
+                                    <form method="post" action="bottom.php" id="modal-form" onsubmit="disableButton(this.querySelector('button[type=submit]'));">
+                                        <div class="formHome">
+                                            <div class="formItemHome">
+                                                <label for="name">Your Name*</label>
+                                                <input type="text" name="name" id="name" placeholder="Enter your name" minlength="3" required="">
+                                                <div class="invalid-feedback">Please provide a valid name (minimum 3
+                                                    characters).</div>
+                                            </div>
+                                            <div class="formItemHome">
+                                                <label for="phone">Phone Number*</label>
+                                                <input type="tel" name="phone" id="phone" placeholder="Enter your phone" pattern="[0-9]{10}" required="">
+                                                <div class="invalid-feedback">Please provide a valid phone number (10
+                                                    digits only).</div>
+                                            </div>
+                                            <div class="formItemHome">
+                                                <label for="email">Your Email Address*</label>
+                                                <input type="email" name="email" id="email" placeholder="Enter your email address" required="">
+                                                <div class="invalid-feedback">Please provide a valid email address.
+                                                </div>
+                                            </div>
+                                            <div class="formItemHome">
+                                                <label for="city">Your City*</label>
+                                                <input type="text" name="city" id="city" placeholder="Enter your city" minlength="3" required="">
+                                                <div class="invalid-feedback">Please provide a valid city name (minimum
+                                                    3 characters).</div>
+                                            </div>
+                                            <div class="formItemHome">
+                                                <label for="course">Courses*</label>
+                                                <select name="course" id="course" required="">
+                                                    <option value="" selected="selected">Select course</option>
+                                                    <option value="CA">CA</option>
+                                                    <option value="CS">CS</option>
+                                                    <option value="CLAT">CLAT</option>
+                                                    <option value="IPMAT">IPMAT</option>
+                                                    <option value="CUET">CUET</option>
+                                                    <option value="XI Commerce">XI Commerce</option>
+                                                    <option value="XII Commerce">XII Commerce</option>
+                                                </select>
+                                                <div class="invalid-feedback">Please select a course.</div>
+                                            </div>
+                                            <div class="recaptcha">
+                                                <div class="g-recaptcha" data-sitekey="6LfN0nYqAAAAACy0Ij22tXZJHcv8GSUO9tAHK0YL" data-callback="onCaptchaResolved" data-error-callback="onCaptchaError" data-expired-callback="onCaptchaExpired"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" width="304" height="78" role="presentation" name="a-bbzuvjljajo7" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="Core%20Values_files/anchor.htm"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div>
+                                            </div>
+
+                                            <div class="formItemHome mb-0 mt-4">
+                                                <button class="btnTheme" type="submit" name="submit" id="submitButton">Submit</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--call back area end-->
+            <footer>
+
+                <div class="footer-widget-area">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6">
+                                <div class="single-footer-widget footer-logo">
+                                    <div class="footer-logo">
+                                        <a href="https://careerclassesindore.com/index.html"><img src="Core%20Values_files/CC_Logo_white.png" style=" width: 200px;"></a>
+                                    </div>
+                                    <p>Career Classes was established in 1994 with an aim to fulfill the lacuna in
+                                        appropriate coaching for Chartered Accountancy(CA) and Company Secretary(CS)
+                                        courses in Central India.</p>
+                                    <div class="contact-social">
+                                        <!-- <h3><strong>Also Can Find Us</strong></h3> -->
+                                        <ul>
+                                            <li><a target="_blank" href="https://www.facebook.com/careerclassesindore?mibextid=ZbWKwL"><i class="zmdi zmdi-facebook"></i></a></li>
+                                            <!-- <li><a  ><i class="zmdi zmdi-twitter"></i></a></li> -->
+                                            <li><a target="_blank" href="https://www.youtube.com/channel/UC4u990bHVZVVhD0VhaWGcYg"><i class="zmdi zmdi-youtube"></i></a></li>
+                                            <li><a target="_blank" href="https://www.instagram.com/careerclassesindore?igsh=ZGo5ZGRhZzIyNHAz"><i class="zmdi zmdi-instagram"></i></a></li>
+                                            <li><a target="_blank" href="https://play.google.com/store/apps/details?id=com.classiolabs.careerclasses"><i class="zmdi zmdi-google-play"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="single-footer-widget footer-course">
+                                    <h3>Courses</h3>
+                                    <ul class="footer-list">
+                                        <li><a href="https://careerclassesindore.com/CA.html">CA</a></li>
+                                        <li><a href="https://careerclassesindore.com/cs.html">CS</a></li>
+                                        <li><a href="https://careerclassesindore.com/clat.html">CLAT</a></li>
+                                        <li><a href="https://careerclassesindore.com/IPMAT.html"> IPMAT</a></li>
+                                        <li><a href="https://careerclassesindore.com/cuet.html">CUET</a></li>
+                                        <li><a href="https://careerclassesindore.com/XI.html">XI Commerce</a></li>
+                                        <li><a href="https://careerclassesindore.com/XII.html">XII Commerce</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="single-footer-widget  userful-link">
+                                    <h3>Useful Links</h3>
+                                    <ul class="footer-list">
+                                        <li><a href="https://careerclassesindore.com/about.html">About Us</a></li>
+
+                                        <li><a href="https://careerclassesindore.com/results.html">Results</a></li>
+                                        <li><a href="https://careerclassesindore.com/career.html">Career</a></li>
+                                        <li><a href="https://careerclassesindore.com/gallery.html">Gallery</a></li>
+                                        
+                                        <li><a href="https://careerclassesindore.com/contact.html">Contact </a></li>
+                                        <li><a href="https://careerclassesindore.com/privacy-policy.html">Privacy Policy </a></li>
+                                        <li><a href="https://careerclassesindore.com/terms-conditions.html">Terms &amp; Conditions </a></li>
+                                        <li><a href="https://careerclassesindore.com/refund-policy.html">Refund Policy </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="single-footer-widget footer-address">
+                                    <h3>GET IN TOUCH</h3>
+                                    <a href="tel:555-555-1212"><i class="fa fa-phone"></i> 9926181234, 9425315779 <br>
+                                        <span class="time-span">Mon-Sat 9.00 AM to 9.00 PM</span> </a>
+                                    <span><i class="fa fa-envelope"></i> info@careerclassesindore.com</span>
+                                    <!-- <span><i class="fa fa-globe"></i>www.educat.com</span> -->
+                                    <span><i class="fa fa-map-marker"></i>
+                                        1/5, South Tukoganj , Near Jaal <br>
+                                        <span class="colony">Sabhagrah , Nath Mandir Road,</span> <br>
+                                        <span class="city">Indore (M.P.) 452001</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="text-align: center;">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                                <i class="fa fa-copyright"></i> 2024  <a href="https://careerclassesindore.com/" style="color: white;">Career Classes Indore</a>. All rights reserved.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End of Footer Widget Area-->
+
+            </footer>
+            <!-- <div class="footerBottomFrom">
+                <div class="container-fluid">
+                    <div class="row center">
+                        <div class="col-lg-12 d-none d-sm-block">
+                            <div class="tooltip-container">
+                                <span class="tooltiptext">
+                                    <form method="post" action="bottom.php" id="footer-form" novalidate>
+                                        <div class="bottomFormMain">
+                                            <div class="itemBottomFooter">
+                                                <input type="text" name="name" class="textInput valid"
+                                                    placeholder="Enter your name" minlength="3" required
+                                                    aria-invalid="false">
+                                                <label id="name-error" class="error" for="name"
+                                                    style="display: none;"></label>
+                                            </div>
+                                            <div class="itemBottomFooter">
+                                                <input type="text" name="phone" class="textInput valid"
+                                                    placeholder="Enter your phone" required pattern="\d{10}"
+                                                    maxlength="11" aria-invalid="false">
+                                                <label id="phone-error" class="error" for="phone"
+                                                    style="display: none;"></label>
+                                            </div>
+                                            <div class="itemBottomFooter">
+                                                <input type="email" name="email" class="textInput valid"
+                                                    placeholder="Enter your email" required aria-invalid="false">
+                                                <label id="email-error" class="error" for="email"
+                                                    style="display: none;"></label>
+                                            </div>
+                                            <div class="itemBottomFooter">
+                                                <input type="text" name="city" class="textInput valid"
+                                                    placeholder="Enter your city" minlength="3" required
+                                                    aria-invalid="false">
+                                                <label id="city-error" class="error" for="city"
+                                                    style="display: none;"></label>
+                                            </div>
+                                            <div class="itemBottomFooter">
+                                                <select name="course" class="textInput valid" required
+                                                    aria-invalid="false">
+                                                    <option value="">Select course</option>
+                                                    <option value="CA">CA</option>
+                                                    <option value="CS">CS</option>
+                                                    <option value="CLAT">CLAT</option>
+                                                    <option value="IPMAT">IPMAT</option>
+                                                    <option value="CUET">CUET</option>
+                                                    <option value="XI Commerce">XI Commerce</option>
+                                                    <option value="XII Commerce">XII Commerce</option>
+                                                </select>
+                                                <label id="course-error" class="error" for="course"
+                                                    style="display: none;"></label>
+                                            </div>
+                                            <div class="bottomFormBtn">
+                                                <button class="btnFormSubmit callBackBtn" type="submit">Submit</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+        <!--End of Bg White-->
+    </div>
+    <!--End of Main Wrapper Area-->
+
+
+
+    <!-- jquery
+		============================================ -->
+    <script src="Core%20Values_files/modernizr-3.6.0.min.js"></script>
+    <script src="Core%20Values_files/jquery-3.6.0.min.js"></script>
+    <script src="Core%20Values_files/jquery-migrate-3.3.2.min.js"></script>
+
+    <!-- popper JS
+		============================================ -->
+    <script src="Core%20Values_files/popper.min.js"></script>
+
+    <!-- bootstrap JS
+		============================================ -->
+    <script src="Core%20Values_files/bootstrap.min.js"></script>
+
+    <!-- AJax Mail JS
+		============================================ -->
+    <script src="Core%20Values_files/ajax-mail.js"></script>
+
+    <!-- plugins JS
+		============================================ -->
+    <script src="Core%20Values_files/plugins.js"></script>
+
+    <!-- main JS
+		============================================ -->
+    <script src="Core%20Values_files/main.js"></script><a id="scrollUp" href="#top" style="position: fixed; z-index: 2147483647; display: none;"><i class="fa fa-angle-up"></i></a>
+
+
+<div style="background-color: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); box-shadow: rgba(0, 0, 0, 0.2) 2px 2px 3px; position: absolute; transition: visibility 0s linear 0.3s, opacity 0.3s linear; opacity: 0; visibility: hidden; z-index: 2000000000; left: 0px; top: -10000px;"><div style="width: 100%; height: 100%; position: fixed; top: 0px; left: 0px; z-index: 2000000000; background-color: rgb(255, 255, 255); opacity: 0.05;"></div><div style="border: 11px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -11px; z-index: 2000000000;" class="g-recaptcha-bubble-arrow"></div><div style="border: 10px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -10px; z-index: 2000000000;" class="g-recaptcha-bubble-arrow"></div><div style="z-index: 2000000000; position: relative;"><iframe title="recaptcha challenge expires in two minutes" style="width: 100%; height: 100%;" name="c-bbzuvjljajo7" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="Core%20Values_files/bframe.htm"></iframe></div></div></body></html>

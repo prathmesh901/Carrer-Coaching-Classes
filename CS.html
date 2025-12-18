@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>carrer classes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="castyle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="CA.html">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">    
+</head>
+<body>
+    <section>
+    <div class="section-one">
+        <img class="logo" src="CC_Logo_Blue.png" alt="" style="height: 100px; width:200px;margin-top: 20px;">
+        <nav class="nav">
+             <ul class="list">
+                <li ><a href="index.html">Home  </a></li>
+               <div class="dropdown">
+               <li>About Us</li>
+                 <ul class="dropdown-content">
+                <li><a href="aboutacademics.html">About Academy</a></li>
+                <li><a href="visionand.html">Vision & Mission</a></li>
+                <li><a href="Core Values.htm">Core Values</a></li>
+                <li><a href="director.html">Director's message</a></li>
+                 </ul>
+                </div>
+                <div class="dropdown">
+                <li> courses </li>
+                <ul class="dropdown-content">
+                    <li><a href="CA.html">CA</a></li>
+                    <li><a href="CS.html">CS</a></li>
+                    <li><a href="CLAT.html">CLAT</a></li>
+                    <li><a href="IPMAT.html">IPMAT</a></li>
+                    <li><a href="CUET.html">CUET</a></li>
+                    <li><a href="XI.html">XI Commerce</a></li>
+                    <li><a href="XII.html">XII Commerce</a></li>
+                </ul>
+                </div>
+                 <li><a href="Carreer.html"> carrer  </a></li>
+                <li><a href="#"></a> gallery  </a></li>
+                <li><a href="Contact.html"> contact  </a></li>
+            </ul>
+        </nav>
+    </div>
+    </section>
+
+    <section class="banner ">
+    <div>
+        <img class="mySlides" src="CS banner.jpg" style="width: 100%;">
+        <button class="w3-button w3-black w3-display-left" onclick="plusDivs(-1)">&#10094;</button>
+        <button class="w3-button w3-black w3-display-right" onclick="plusDivs(1)">&#10095;</button>
+
+    </div>
+    </section>
+    
+<script>
+    var myIndex = 0;
+    carousel();
+    
+    function carousel() {
+      var i;
+      var x = document.getElementsByClassName("mySlides");
+      for (i = 0; i < x.length; i++) {
+        x[i].style.display = "none";  
+      }
+      myIndex++;
+      if (myIndex > x.length) {myIndex = 1}    
+      x[myIndex-1].style.display = "block";  
+      setTimeout(carousel, 5000);    
+    }
+</script>
+<section class="row">
+    <div class="section2-text">
+        <h1 class="Heading">All About CS</h1>
+        <img src="Career Classes Indore_files/CS.jpg" alt=""style="width:100%">
+        <h1>Course Description</h1>
+        <p>The Company Secretary (CS) qualification, offered by ICSI, is pivotal for firms, guiding strategy and ensuring legal compliance. CS's excel in both public and private sectors, with demand across corporate law, government, and finance. Students post-12th can register for First LEVEL - CSEET and after clearing CSEET simultaneously for CS-Executive and CS-Professional. At CC, we elevate beyond mentorship, empowering CS aspirants with top-notch preparation for successful career.</p>
+        <h1>Who Should Choose CA?</h1> 
+        <li>Graduates eager to delve into corporate legal affairs post their higher secondary education.</li>
+        <li>Individuals with undergraduate or advanced degrees aspiring for corporate careers.</li>  
+        <li>Professionals seeking career advancement through further education.</li>
+    </div>
+    <div class="row2sec">
+        <h1 class="boxhead"> Course Information</h1>
+        <h1 class="boxline">Level: First Level</h1>
+        <h1 class="boxline">Duration: 5 Months (Revision)</h1>
+        <h1 class="boxline">Class Size: 40 Students</h1>
+        <h1 class="boxline">Time: Multiple Batches Running from Morning to Evening</h1>
+        <div class="bluebox">
+            <h1 >Enquiry now !</h1>
+            <p>Your Name *</p>
+            <input type="text" name="name" placeholder="Enter Your Name">
+            <p>Phone Number*</p>
+            <input type="number" id="India"  placeholder="Enter your Phone">
+            <p>Your Email Address </p>
+            <input type="email" placeholder="Enter your Email ">
+            <p>Your City*</p>
+            <input type="text" name="city" id="city" placeholder="Enter Your City">
+        </div>
+        
+    </div>
+    </section>
+    <section class="section3">
+     <div>
+            <h1 class="section3-title">POPULAR COURSES  </h1>
+            <h3>Master Skill With Our Top Courses </h3>
+        </div>
+        <div class="display-block">
+            <img src="Career Classes Indore_files/CA.jpg" alt="" width="400px">
+            <h3 >CA Class width</h3> 
+            <p class="p">The CA course is rigorous, encompassing accounting, taxation, auditing, and financial management. </p>
+            <button class="button">Explor More > </button>
+             <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star"></span>
+            <span class="fa fa-star"></span>
+        
+        </div>
+
+        <div class="display-block">
+            <img src="Career Classes Indore_files/CLASS XI.jpg" alt="" width="400px">
+            <h3>Class XI </h3>
+            <p class="p">Class XI curriculum covers foundational subjects, providing a basis for higher education and specialization.</p>
+            <button class="button">Explor More ></button>
+             <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star"></span>
+            <span class="fa fa-star"></span>
+        </div>
+        <div class="display-block">
+            <img src="Career Classes Indore_files/CLASS XII.jpg" alt="" width="400px">
+            <h3>Class XII</h3>
+            <p class="p">Class XII course offers advanced studies various subjects, preparing students for higher education endeavors.</p>
+            <button class="button">Explor More ></button>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star"></span>
+            <span class="fa fa-star"></span>
+        </div>
+      
+        </div>
+    </section>
+    <section class="section4">
+        <div>
+            <h1 class="secion4-title">The best result giving institute for last 30 Years</h1>
+        </div>
+        <div class="boxes">
+            <h1 class="section4-head">1,26,529</h1>
+           <h4>Studens So for</h4>  
+        </div>
+         <div class="boxes">
+             <h1 class="section4-head">1,26,529</h1>
+           <h4>CA , CS </h4> 
+        </div>
+         <div class="boxes">
+             <h1 class="section4-head">1,26,529</h1>
+            <h4>All India Ranks </h4>
+        </div>
+         <div class="boxes">
+             <h1 class="section4-head">1,26,529</h1>
+            <h4>Selection in NLU </h4>
+        </div>
+         <div class="boxes">
+             <h1 class="section4-head">1,26,529</h1>
+            <h4>Selection in IIMs</h4>
+        </div>
+    </section>
+    <section class="section5">
+        <h1 class="section5-title">OUR TEACHERS </h1>
+        <h3 class="section5-p">Guiding minds, shaping futures </h3>
+        <div class="section5-box">
+            <img class="section5-img" src="Deepak Goyal Sir.jpg" alt="">
+            <h3>Deepak Goyal</h3>
+             <p class="p">Founder Director</p>
+            <p>A Prominent Entrepreneur & Career Counsellor</p>
+            <p>30 Years Experience</p>
+        </div>
+         <div class="section5-box">
+             <img class="section5-img" src="Abhishek Goyal.png" alt="">
+            <h3>CA Abhishke Goyal </h3>
+            <p class="p">B.Com, M.Com, B.Ed,</p>
+                <p>Chartered Accountant Accounting Encyclopedia</p>
+            <p>16 Years Experience</p>
+           
+        </div>
+         <div class="section5-box">
+            <img class="section5-img" src="Abhishek Tiwari.jpg" alt="">
+            <h3>Abhishek Tiwari</h3>
+             <p class="p">B.Sc, M.Sc. (Statistics)</p> 
+            <p>Juggler of Maths Tricks</p>
+           
+            <p>8 Years Experience</p>
+        </div>
+         <div class="section5-box">
+            <img class="section5-img" src="Deepak Goyal Sir.jpg" alt="">
+            <h3>Deepak Goyal</h3>
+            <p class="p">Founder Director</p>
+            <p>A Prominent Entrepreneur & Career Counsellor</p>
+            <p>30 Years Experience</p>
+        </div>
+    </section>
+    <section class="section6">
+        <h1>Our Rockstars</h1>
+         <div class="section6-box">
+            <div>
+            <img src="Akshat Gour.jpg" alt="">
+            </div>
+            <h3>Akshat Gour</h3>
+        </div>
+         <div class="section6-box">
+            <div>
+            <img src="Akshita Chavan.jpg" alt="">
+            </div>
+            <h3>Akshita Chavan</h3>
+        </div>
+          <div class="section6-box">
+            <div>
+            <img src="Asmi Agrawal.jpg" alt="">
+            </div>
+            <h3>Asmi Agrwal </h3>
+        </div>
+          <div class="section6-box">
+            <div>
+            <img src="Avni Porwal.jpg" alt="">
+            </div>
+            <h3>Avni Porwal
+
+            </h3>
+        </div>
+    </section>
+    <section class="section7">
+        <div>
+        <img class="section7-img" src="Asmi Agrawal 1.1.jpg" alt=""></div>
+        <div>
+        <p class="section7-font">Thanks to career coaching classes, I cracked CS with flying colors! Their tailored approach and expert mentors made complex concepts easy to grasp, setting me up for success.
+</p>
+<p class="section7-font">ASMI AGRAWAL</p></div>
+    </section>
+   <section class="section-8">
+     <div class="row2">
+         <div class="left2">
+            <img src="big-banner.jpg" alt="" class="big-banner">
+         </div>
+
+        <div class="right2">
+            <div class="form-container" style="background-color: rgb(255, 255, 255);">
+          <h2>Join Us Today</h2>
+           <p><strong class="ppp">Empowering Minds, Inspiring Futures</strong></p>
+          <form>
+      <div class="form-group">
+        <label for="name">Your Name*</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number*</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Your Email Address*</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="city">Your City*</label>
+        <input type="text" id="city" name="city" required>
+      </div>
+
+      <div class="form-group">
+        <label for="course">Courses*</label>
+        <select id="course" name="course" required>
+          <option value="">Select course</option>
+          <option value="webdev">Web Development</option>
+          <option value="datasci">Data Science</option>
+          <option value="design">Graphic Design</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" type="submit">Submit</button>
+    </form>
+  </div>
+        </div>
+       
+     </div>
+    </section>
+    
+<section class="footer">
+		<div class="cell">
+ 		<img src="CC_Logo_white.png"width="200px"><br></img>
+ 		<div class="footer-text-titles">
+ 		Career Classes was established in 1994 with an aim to fulfill the lacuna in appropriate coaching for Chartered Accountancy(CA) and Company Secretary(CS) courses in Central India.<br></div>
+		<i class="zmdi zmdi-facebook"></i>
+		<i class="zmdi zmdi-youtube"></i>
+		<i class="zmdi zmdi-instagram"></i>
+		<i class="zmdi zmdi-google-play"></i>
+
+
+
+ 
+
+ 		</div>
+		<div class="cell" style="margin-left: 30px;">
+		<div class="title" >Courses</div>
+		<div class="footer-text-titles">
+		 About Us<br>
+Results<br>
+Career<br>
+Gallery<br>
+Contact<br>
+Privacy Policy<br>
+Terms & Conditions<br>
+Refund Policy<br>
+
+		</div>
+
+		
+
+		</div>
+		<div class="cell">
+			<div class="title">Useful Links</div>
+		
+<div class="footer-text-titles">
+		 About Us<br>
+Results<br>
+Career<br>
+Gallery<br>
+Contact<br>
+Privacy Policy<br>
+Terms & Conditions<br>
+Refund Policy<br>
+
+		</div>
+
+
+		</div>
+		<div class="cell">
+		<div class="title">GET IN TOUCH</div>
+		<div style="color: white;" class="footer-text-titles"> 
+		<i class="zmdi zmdi-phone"></i>
+		9926181234, 9425315779<br>Mon-Sat 9.00 AM to 9.00 PM<br><br>		</div>
+
+ 
+
+
+
+		<div style="color: white;">
+			<i class="zmdi zmdi-email"></i>info@careerclassesindore.com<br><br>
+		</div>
+
+
+
+		<div style="color: white;">
+			<i class="zmdi zmdi-pin"></i></i>1/5, South Tukoganj , Near Jaal
+Sabhagrah , Nath Mandir Road,
+Indore (M.P.) 452001
+
+		</div>
+
+
+
+</section>
+
+</body>
+</html>
